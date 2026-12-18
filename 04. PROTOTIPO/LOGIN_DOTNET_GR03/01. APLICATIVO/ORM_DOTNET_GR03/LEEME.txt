@@ -1,0 +1,13 @@
+﻿ORM_DOTNET_GR03 - SIGH (ASP.NET MVC 5 + MongoDB.Driver + MongoDB)
+=======================================================================
+Requisitos: Visual Studio 2019/2022 con la carga "Desarrollo de ASP.NET y web",
+.NET Framework 4.7.2 y MongoDB local (mongodb://localhost:27017) con MongoDB Compass / mongosh.
+
+1. Ejecutar database\01_sigh_gr3_mongo.js en mongosh (o verificar la base SIGH_GR3 en MongoDB Compass):
+   mongosh "mongodb://localhost:27017/SIGH_GR3" database\01_sigh_gr3_mongo.js
+2. Abrir ORM_DOTNET_GR03.sln en Visual Studio.
+3. Revisar la cadena "SighContexto" en Web.config (mongodb://localhost:27017/SIGH_GR3).
+4. Compilar (Ctrl+Shift+B): Visual Studio restaura automaticamente MongoDB.Driver (PackageReference).
+5. Ejecutar con F5 (IIS Express). La aplicacion abre http://localhost:8090/login
+6. Usuarios de prueba (clave Sigh2026): demo.sigh (perfil ADM, opcion DEP) y luis.mora (perfil ENF).
+   Los mensajes de inicio y el enlace de recuperacion de clave aparecen en la ventana Salida (Depurar).

@@ -1,0 +1,118 @@
+﻿@model ORM_DOTNET_GR03.Dto.InicioVista
+@{
+    Layout = null;
+    var persona = Model.Persona;
+    string iniciales = (persona.Nombres.Length > 0 ? persona.Nombres.Substring(0, 1) : "")
+                     + (persona.Apellidos.Length > 0 ? persona.Apellidos.Substring(0, 1) : "");
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | SIGH GR03</title>
+    <link rel="stylesheet" href="@Url.Content("~/Content/lib/bootstrap/css/bootstrap.min.css")">
+    <link rel="stylesheet" href="@Url.Content("~/Content/lib/bootstrap-icons/bootstrap-icons.min.css")">
+    <link rel="stylesheet" href="@Url.Content("~/Content/lib/sweetalert2/sweetalert2.min.css")">
+    <link rel="stylesheet" href="@Url.Content("~/Content/css/sigh.css")">
+</head>
+<body>
+<header class="barra">
+    <div class="container d-flex align-items-center justify-content-between">
+        <div class="marca">
+            <img src="@Url.Content("~/Content/img/monster-logo.png")" alt="Monster">
+            <div>
+                <strong>SIGH</strong>
+                <span>ORM_DOTNET_GR03 · MongoDB</span>
+            </div>
+        </div>
+        <div class="d-flex align-items-center">
+            <span class="mr-3 d-none d-md-inline"><i class="bi bi-person-circle mr-1"></i>@Model.Usuario.NombreUsuario</span>
+            <a class="btn btn-salir btn-sm" href="@Url.Content("~/logout")"><i class="bi bi-box-arrow-right mr-1"></i>Salir</a>
+        </div>
+    </div>
+</header>
+
+<main class="container contenido">
+    <div class="titulo-seccion mb-1">Panel principal</div>
+    <h1 class="h3 mb-4" style="color: var(--navy)">Bienvenido, @persona.Nombres</h1>
+
+    <div class="row">
+        <div class="col-lg-5">
+            <section class="panel">
+                <div class="perfil-usuario mb-3">
+                    <span class="avatar">@iniciales</span>
+                    <div>
+                        <h2 class="mb-0">@persona.Nombres @persona.Apellidos</h2>
+                        <span class="ayuda">@persona.Funcion</span>
+                    </div>
+                </div>
+                <div class="dato"><span>Usuario</span><strong>@Model.Usuario.NombreUsuario</strong></div>
+                <div class="dato"><span>Código</span><strong>@Model.Usuario.CodigoUsuario</strong></div>
+                <div class="dato"><span>Departamento</span><strong>@(persona.Departamento == null ? "-" : persona.Departamento.Nombre)</strong></div>
+                <div class="dato"><span>Cargo</span><strong>@(persona.Cargo == null ? "-" : persona.Cargo.Nombre)</strong></div>
+                <div class="dato"><span>Correo</span><strong>@(string.IsNullOrEmpty(persona.Correo) ? "Sin registro" : persona.Correo)</strong></div>
+            </section>
+        </div>
+
+        <div class="col-lg-7">
+            <section class="panel">
+                <div class="d-flex align-items-start">
+                    <i class="bi bi-shield-check mr-3" style="font-size: 2rem; color: var(--navy)"></i>
+                    <div>
+                        <div class="titulo-seccion">Autenticación</div>
+                        <h2>Sesión validada correctamente</h2>
+                        <p class="ayuda mb-0">
+                            Has iniciado sesión en el módulo de <strong>Login (SIGH_DOTNET_MONGO_GR03)</strong>
+                            conectado a la base de datos <strong>SIGH_GR3</strong> en <strong>MongoDB</strong>.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>Perfiles vigentes</h2>
+                <p class="ayuda">Asignados en la colección <code>SEUXP_USUPER</code>.</p>
+                @foreach (var perfil in Model.Perfiles)
+                {
+                    <span class="etiqueta">@perfil.CodigoPerfil · @perfil.Nombre</span>
+                }
+                @if (Model.Perfiles.Count == 0)
+                {
+                    <span class="ayuda">El usuario no tiene perfiles vigentes.</span>
+                }
+            </section>
+
+            <section class="panel">
+                <h2>Opciones habilitadas</h2>
+                <p class="ayuda">Obtenidas de los permisos del perfil en la colección <code>SEOXP_OPCPER</code>.</p>
+                @foreach (var opcion in Model.Opciones)
+                {
+                    <div class="opcion">
+                        <i class="bi @(opcion.CodigoOpcion == "DEP" ? "bi-building" : "bi-grid")"></i>
+                        <div>
+                            <strong>@opcion.Nombre</strong>
+                            <small>@opcion.Modulo / @opcion.Operacion</small>
+                        </div>
+                    </div>
+                }
+                @if (Model.Opciones.Count == 0)
+                {
+                    <span class="ayuda">No hay opciones asignadas a sus perfiles.</span>
+                }
+            </section>
+        </div>
+    </div>
+</main>
+
+<script src="@Url.Content("~/Content/lib/bootstrap/js/bootstrap.bundle.min.js")"></script>
+<script src="@Url.Content("~/Content/lib/sweetalert2/sweetalert2.all.min.js")"></script>
+<script>
+    if (new URLSearchParams(window.location.search).has("bienvenida")) {
+        Swal.fire({toast: true, position: "top-end", icon: "success", title: "Inicio de sesión correcto",
+            showConfirmButton: false, timer: 2200});
+        history.replaceState(null, "", window.location.pathname);
+    }
+</script>
+</body>
+</html>

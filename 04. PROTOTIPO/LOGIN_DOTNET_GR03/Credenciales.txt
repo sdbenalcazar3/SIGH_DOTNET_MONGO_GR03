@@ -1,0 +1,5 @@
+Nota:Departamentos y Usuarios "Administradora"
+
+Usuario: demo.sigh
+Contraseña:Sigh2026
+
